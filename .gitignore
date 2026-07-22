@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.DS_Store
+
+# Prisma generated client
+server/src/generated/
+
+# Build outputs
+client/dist/
+
+# IDE
+.vscode/
+.idea/
+
+# Prisma skills (auto-installed)
+server/.agents/
+server/.claude/
+server/.windsurf/
+server/skills-lock.json
