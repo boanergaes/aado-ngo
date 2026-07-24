@@ -14,8 +14,8 @@ export function SectionHeading({
   return (
     <div className={`mb-10 ${centered ? 'text-center' : ''}`}>
       <h2
-        className={`text-3xl font-bold tracking-tight md:text-4xl ${
-          light ? 'text-white' : 'text-aado-primary-dark'
+        className={`font-heading text-3xl font-bold tracking-tight md:text-4xl ${
+          light ? 'text-primary-foreground' : 'text-primary-dark dark:text-foreground'
         }`}
       >
         {title}
@@ -24,13 +24,13 @@ export function SectionHeading({
         <p
           className={`mt-4 max-w-3xl text-lg leading-relaxed ${
             centered ? 'mx-auto' : ''
-          } ${light ? 'text-white/90' : 'text-aado-muted'}`}
+          } ${light ? 'text-primary-foreground/90' : 'text-muted'}`}
         >
           {subtitle}
         </p>
       )}
       <div
-        className={`mt-4 h-1 w-16 rounded-full bg-aado-accent ${
+        className={`mt-4 h-1 w-16 rounded-full bg-accent ${
           centered ? 'mx-auto' : ''
         }`}
       />

@@ -57,8 +57,8 @@ export function PublicationsPage() {
                 onClick={() => setFilter(type)}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                   filter === type
-                    ? 'bg-aado-primary text-white'
-                    : 'bg-aado-surface text-aado-muted hover:bg-aado-primary/10'
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-surface text-muted hover:bg-primary/10'
                 }`}
               >
                 {type === 'all' ? 'All' : publicationTypeLabels[type]}
@@ -71,17 +71,17 @@ export function PublicationsPage() {
               <PlaceholderWrapper key={pub.id} isPlaceholder={pub.isPlaceholder}>
                 <article className="card flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-start gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-aado-primary/10">
-                      <FileText className="h-6 w-6 text-aado-primary" />
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                      <FileText className="h-6 w-6 text-primary" />
                     </div>
                     <div>
-                      <span className="text-xs font-semibold uppercase tracking-wider text-aado-accent">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-accent">
                         {publicationTypeLabels[pub.type]} · {pub.year}
                       </span>
-                      <h3 className="mt-1 font-semibold text-aado-primary-dark">
+                      <h3 className="mt-1 font-semibold text-primary-dark dark:text-foreground">
                         {pub.title}
                       </h3>
-                      <p className="mt-1 text-sm text-aado-muted">{pub.description}</p>
+                      <p className="mt-1 text-sm text-muted">{pub.description}</p>
                     </div>
                   </div>
                   <button

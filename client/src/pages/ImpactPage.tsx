@@ -18,7 +18,7 @@ export function ImpactPage() {
 
       <section className="section-padding">
         <div className="container-aado">
-          <div className="mx-auto max-w-4xl space-y-4 text-lg leading-relaxed text-aado-muted">
+          <div className="mx-auto max-w-4xl space-y-4 text-lg leading-relaxed text-muted">
             <p>{impactContent.intro}</p>
             <p>{impactContent.measurement}</p>
             <p>{impactContent.reporting}</p>
@@ -26,7 +26,7 @@ export function ImpactPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-aado-surface">
+      <section className="section-padding bg-surface">
         <div className="container-aado">
           <SectionHeading
             title="We Aspire to Achieve"
@@ -38,20 +38,20 @@ export function ImpactPage() {
             {impactContent.aspirations.map((aspiration) => (
               <li
                 key={aspiration}
-                className="flex items-start gap-3 rounded-xl bg-white p-5 shadow-sm"
+                className="flex items-start gap-3 rounded-xl bg-card p-5 shadow-sm"
               >
-                <CheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-aado-primary" />
-                <span className="text-aado-muted">{aspiration}</span>
+                <CheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                <span className="text-muted">{aspiration}</span>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="section-padding bg-aado-primary text-white">
+      <section className="section-padding bg-primary text-primary-foreground">
         <div className="container-aado text-center">
           <SectionHeading title="Our Commitment" light centered />
-          <p className="mx-auto max-w-3xl text-lg leading-relaxed text-white/90">
+          <p className="mx-auto max-w-3xl text-lg leading-relaxed text-primary-foreground/90">
             {impactContent.commitment}
           </p>
         </div>

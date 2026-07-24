@@ -49,8 +49,8 @@ export function NewsEventsPage() {
                 onClick={() => setFilter(cat)}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                   filter === cat
-                    ? 'bg-aado-primary text-white'
-                    : 'bg-aado-surface text-aado-muted hover:bg-aado-primary/10'
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-surface text-muted hover:bg-primary/10'
                 }`}
               >
                 {cat === 'all' ? 'All' : newsCategoryLabels[cat]}
@@ -62,13 +62,13 @@ export function NewsEventsPage() {
             {filtered.map((item) => (
               <PlaceholderWrapper key={item.id} isPlaceholder={item.isPlaceholder}>
                 <article className="card flex h-full flex-col">
-                  <span className="inline-flex w-fit rounded-full bg-aado-primary/10 px-3 py-1 text-xs font-semibold text-aado-primary">
+                  <span className="inline-flex w-fit rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
                     {newsCategoryLabels[item.category]}
                   </span>
-                  <h3 className="mt-4 text-lg font-semibold text-aado-primary-dark">
+                  <h3 className="mt-4 text-lg font-semibold text-primary-dark dark:text-foreground">
                     {item.title}
                   </h3>
-                  <p className="mt-2 flex items-center gap-1 text-sm text-aado-muted">
+                  <p className="mt-2 flex items-center gap-1 text-sm text-muted">
                     <Calendar className="h-4 w-4" />
                     {new Date(item.date).toLocaleDateString('en-GB', {
                       day: 'numeric',
@@ -76,10 +76,10 @@ export function NewsEventsPage() {
                       year: 'numeric',
                     })}
                   </p>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-aado-muted">
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
                     {item.excerpt}
                   </p>
-                  <p className="mt-4 line-clamp-4 text-sm text-aado-muted">{item.content}</p>
+                  <p className="mt-4 line-clamp-4 text-sm text-muted">{item.content}</p>
                 </article>
               </PlaceholderWrapper>
             ))}

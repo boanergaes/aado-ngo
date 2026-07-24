@@ -16,7 +16,7 @@ export function ProgramsPage() {
 
       <section className="section-padding">
         <div className="container-aado">
-          <p className="mx-auto mb-12 max-w-4xl text-center text-lg leading-relaxed text-aado-muted">
+          <p className="mx-auto mb-12 max-w-4xl text-center text-lg leading-relaxed text-muted">
             {programsIntro}
           </p>
 
@@ -28,14 +28,14 @@ export function ProgramsPage() {
                 className="card scroll-mt-24"
               >
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-aado-primary/10">
-                    <ProgramIcon icon={program.icon} className="h-7 w-7 text-aado-primary" />
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary/10">
+                    <ProgramIcon icon={program.icon} className="h-7 w-7 text-primary" />
                   </div>
                   <div>
-                    <h2 className="text-xl font-bold text-aado-primary-dark">
+                    <h2 className="text-xl font-bold text-primary-dark dark:text-foreground">
                       {program.title}
                     </h2>
-                    <p className="mt-3 leading-relaxed text-aado-muted">
+                    <p className="mt-3 leading-relaxed text-muted">
                       {program.description}
                     </p>
                   </div>

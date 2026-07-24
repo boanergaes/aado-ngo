@@ -36,8 +36,8 @@ export function CareersPage() {
               onClick={() => setFilter('all')}
               className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                 filter === 'all'
-                  ? 'bg-aado-primary text-white'
-                  : 'bg-aado-surface text-aado-muted hover:bg-aado-primary/10'
+                  ? 'bg-primary text-primary-foreground'
+                  : 'bg-surface text-muted hover:bg-primary/10'
               }`}
             >
               All Opportunities
@@ -49,8 +49,8 @@ export function CareersPage() {
                 onClick={() => setFilter(type)}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                   filter === type
-                    ? 'bg-aado-primary text-white'
-                    : 'bg-aado-surface text-aado-muted hover:bg-aado-primary/10'
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-surface text-muted hover:bg-primary/10'
                 }`}
               >
                 {careerTypeLabels[type]}
@@ -67,13 +67,13 @@ export function CareersPage() {
                 <article className="card">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                      <span className="inline-flex rounded-full bg-aado-accent/10 px-3 py-1 text-xs font-semibold text-aado-accent-dark">
+                      <span className="inline-flex rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent-dark">
                         {careerTypeLabels[opportunity.type]}
                       </span>
-                      <h3 className="mt-3 text-xl font-semibold text-aado-primary-dark">
+                      <h3 className="mt-3 text-xl font-semibold text-primary-dark dark:text-foreground">
                         {opportunity.title}
                       </h3>
-                      <div className="mt-2 flex flex-wrap gap-4 text-sm text-aado-muted">
+                      <div className="mt-2 flex flex-wrap gap-4 text-sm text-muted">
                         <span className="flex items-center gap-1">
                           <MapPin className="h-4 w-4" />
                           {opportunity.location}
@@ -84,21 +84,21 @@ export function CareersPage() {
                         </span>
                       </div>
                     </div>
-                    <Briefcase className="h-8 w-8 text-aado-primary/30" />
+                    <Briefcase className="h-8 w-8 text-primary/30" />
                   </div>
 
-                  <p className="mt-4 leading-relaxed text-aado-muted">
+                  <p className="mt-4 leading-relaxed text-muted">
                     {opportunity.description}
                   </p>
 
                   <div className="mt-4">
-                    <h4 className="text-sm font-semibold text-aado-primary-dark">
+                    <h4 className="text-sm font-semibold text-primary-dark dark:text-foreground">
                       Requirements
                     </h4>
                     <ul className="mt-2 space-y-1">
                       {opportunity.requirements.map((req) => (
-                        <li key={req} className="flex items-start gap-2 text-sm text-aado-muted">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-aado-primary" />
+                        <li key={req} className="flex items-start gap-2 text-sm text-muted">
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                           {req}
                         </li>
                       ))}

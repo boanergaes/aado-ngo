@@ -47,8 +47,8 @@ export function PartnersPage() {
                 onClick={() => setFilter(type)}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                   filter === type
-                    ? 'bg-aado-primary text-white'
-                    : 'bg-aado-surface text-aado-muted hover:bg-aado-primary/10'
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-surface text-muted hover:bg-primary/10'
                 }`}
               >
                 {type === 'all' ? 'All Partners' : partnerTypeLabels[type]}
@@ -60,7 +60,7 @@ export function PartnersPage() {
             {filtered.map((partner) => (
               <PlaceholderWrapper key={partner.id} isPlaceholder={partner.isPlaceholder}>
                 <article className="card text-center">
-                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-aado-surface">
+                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-surface">
                     {partner.logoUrl ? (
                       <img
                         src={partner.logoUrl}
@@ -68,16 +68,16 @@ export function PartnersPage() {
                         className="h-10 w-10 object-contain"
                       />
                     ) : (
-                      <Handshake className="h-8 w-8 text-aado-primary/40" />
+                      <Handshake className="h-8 w-8 text-primary/40" />
                     )}
                   </div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-aado-accent">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-accent">
                     {partnerTypeLabels[partner.type]}
                   </span>
-                  <h3 className="mt-2 font-semibold text-aado-primary-dark">
+                  <h3 className="mt-2 font-semibold text-primary-dark dark:text-foreground">
                     {partner.name}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-aado-muted">
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
                     {partner.description}
                   </p>
                 </article>
@@ -87,7 +87,7 @@ export function PartnersPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-aado-surface">
+      <section className="section-padding bg-surface">
         <div className="container-aado text-center">
           <SectionHeading
             title="Partner With AADO"

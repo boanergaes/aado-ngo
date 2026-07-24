@@ -30,28 +30,28 @@ export function ContactPage() {
 
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-aado-primary/10">
-                    <MapPin className="h-5 w-5 text-aado-primary" />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                    <MapPin className="h-5 w-5 text-primary" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-aado-primary-dark">Office Address</h3>
-                    <p className="mt-1 text-aado-muted">{organization.contact.address}</p>
+                    <h3 className="font-semibold text-primary-dark dark:text-foreground">Office Address</h3>
+                    <p className="mt-1 text-muted">{organization.contact.address}</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-aado-primary/10">
-                    <Phone className="h-5 w-5 text-aado-primary" />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                    <Phone className="h-5 w-5 text-primary" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-aado-primary-dark">Phone Numbers</h3>
-                    <p className="mt-1 flex flex-wrap items-center gap-2 text-aado-muted">
+                    <h3 className="font-semibold text-primary-dark dark:text-foreground">Phone Numbers</h3>
+                    <p className="mt-1 flex flex-wrap items-center gap-2 text-muted">
                       {organization.contact.phone}
                       {isPlaceholder(organization.contact.phone) && (
                         <PlaceholderBadge inline label="TODO" />
                       )}
                     </p>
-                    <p className="mt-1 flex flex-wrap items-center gap-2 text-aado-muted">
+                    <p className="mt-1 flex flex-wrap items-center gap-2 text-muted">
                       {organization.contact.phoneSecondary}
                       {isPlaceholder(organization.contact.phoneSecondary) && (
                         <PlaceholderBadge inline label="TODO" />
@@ -61,18 +61,18 @@ export function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-aado-primary/10">
-                    <Mail className="h-5 w-5 text-aado-primary" />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                    <Mail className="h-5 w-5 text-primary" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-aado-primary-dark">Email Addresses</h3>
-                    <p className="mt-1 flex flex-wrap items-center gap-2 text-aado-muted">
+                    <h3 className="font-semibold text-primary-dark dark:text-foreground">Email Addresses</h3>
+                    <p className="mt-1 flex flex-wrap items-center gap-2 text-muted">
                       General: {organization.contact.email}
                       {isPlaceholder(organization.contact.email) && (
                         <PlaceholderBadge inline label="TODO" />
                       )}
                     </p>
-                    <p className="mt-1 flex flex-wrap items-center gap-2 text-aado-muted">
+                    <p className="mt-1 flex flex-wrap items-center gap-2 text-muted">
                       Media: {organization.contact.emailMedia}
                       {isPlaceholder(organization.contact.emailMedia) && (
                         <PlaceholderBadge inline label="TODO" />
@@ -82,17 +82,17 @@ export function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-aado-primary/10">
-                    <Clock className="h-5 w-5 text-aado-primary" />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                    <Clock className="h-5 w-5 text-primary" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-aado-primary-dark">Office Hours</h3>
-                    <p className="mt-1 text-aado-muted">{organization.contact.officeHours}</p>
+                    <h3 className="font-semibold text-primary-dark dark:text-foreground">Office Hours</h3>
+                    <p className="mt-1 text-muted">{organization.contact.officeHours}</p>
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-aado-primary-dark">Social Media</h3>
+                  <h3 className="font-semibold text-primary-dark dark:text-foreground">Social Media</h3>
                   <div className="mt-3 flex gap-3">
                     {[
                       { icon: socialIcons.Facebook, url: organization.social.facebook, label: 'Facebook' },
@@ -104,7 +104,7 @@ export function ContactPage() {
                         key={label}
                         href={isPlaceholder(url) ? '#' : url}
                         aria-label={label}
-                        className="flex h-10 w-10 items-center justify-center rounded-lg bg-aado-surface text-aado-primary transition hover:bg-aado-primary hover:text-white"
+                        className="flex h-10 w-10 items-center justify-center rounded-lg bg-surface text-primary transition hover:bg-primary hover:text-primary-foreground"
                         onClick={isPlaceholder(url) ? (e) => e.preventDefault() : undefined}
                         title={isPlaceholder(url) ? `[PLACEHOLDER: ${label} URL]` : label}
                       >
@@ -120,12 +120,12 @@ export function ContactPage() {
               <SectionHeading title="Send Us a Message" />
 
               {submitted ? (
-                <div className="rounded-xl bg-green-50 p-8 text-center">
-                  <Send className="mx-auto h-10 w-10 text-green-600" />
-                  <p className="mt-4 font-semibold text-green-800">
+                <div className="rounded-xl bg-success-bg p-8 text-center">
+                  <Send className="mx-auto h-10 w-10 text-success-icon" />
+                  <p className="mt-4 font-semibold text-success-foreground">
                     Thank you for your message!
                   </p>
-                  <p className="mt-2 text-sm text-green-700">
+                  <p className="mt-2 text-sm text-success-muted">
                     [PLACEHOLDER: Connect contact form to backend API / email service]
                   </p>
                 </div>
@@ -133,30 +133,30 @@ export function ContactPage() {
                 <form onSubmit={handleSubmit} className="card space-y-4">
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="firstName" className="block text-sm font-medium text-aado-primary-dark">
+                      <label htmlFor="firstName" className="block text-sm font-medium text-primary-dark dark:text-foreground">
                         First Name *
                       </label>
                       <input
                         id="firstName"
                         name="firstName"
                         required
-                        className="mt-1 w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm focus:border-aado-primary focus:outline-none focus:ring-2 focus:ring-aado-primary/20"
+                        className="input-field"
                       />
                     </div>
                     <div>
-                      <label htmlFor="lastName" className="block text-sm font-medium text-aado-primary-dark">
+                      <label htmlFor="lastName" className="block text-sm font-medium text-primary-dark dark:text-foreground">
                         Last Name *
                       </label>
                       <input
                         id="lastName"
                         name="lastName"
                         required
-                        className="mt-1 w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm focus:border-aado-primary focus:outline-none focus:ring-2 focus:ring-aado-primary/20"
+                        className="input-field"
                       />
                     </div>
                   </div>
                   <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-aado-primary-dark">
+                    <label htmlFor="email" className="block text-sm font-medium text-primary-dark dark:text-foreground">
                       Email *
                     </label>
                     <input
@@ -164,22 +164,22 @@ export function ContactPage() {
                       name="email"
                       type="email"
                       required
-                      className="mt-1 w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm focus:border-aado-primary focus:outline-none focus:ring-2 focus:ring-aado-primary/20"
+                      className="input-field"
                     />
                   </div>
                   <div>
-                    <label htmlFor="subject" className="block text-sm font-medium text-aado-primary-dark">
+                    <label htmlFor="subject" className="block text-sm font-medium text-primary-dark dark:text-foreground">
                       Subject *
                     </label>
                     <input
                       id="subject"
                       name="subject"
                       required
-                      className="mt-1 w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm focus:border-aado-primary focus:outline-none focus:ring-2 focus:ring-aado-primary/20"
+                      className="input-field"
                     />
                   </div>
                   <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-aado-primary-dark">
+                    <label htmlFor="message" className="block text-sm font-medium text-primary-dark dark:text-foreground">
                       Message *
                     </label>
                     <textarea
@@ -187,14 +187,14 @@ export function ContactPage() {
                       name="message"
                       required
                       rows={5}
-                      className="mt-1 w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm focus:border-aado-primary focus:outline-none focus:ring-2 focus:ring-aado-primary/20"
+                      className="input-field"
                     />
                   </div>
                   <button type="submit" className="btn-primary w-full gap-2">
                     <Send className="h-4 w-4" />
                     Send Message
                   </button>
-                  <p className="text-center text-xs text-aado-muted">
+                  <p className="text-center text-xs text-muted">
                     [PLACEHOLDER: Form submissions will be connected to Express API backend]
                   </p>
                 </form>
@@ -204,13 +204,13 @@ export function ContactPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-aado-surface">
+      <section className="section-padding bg-surface">
         <div className="container-aado">
           <SectionHeading title="Find Us on the Map" centered />
           <div className="placeholder-block mx-auto flex max-w-4xl flex-col items-center justify-center py-20 text-center">
             <PlaceholderBadge label="MAP PLACEHOLDER" />
-            <MapPin className="mt-4 h-12 w-12 text-aado-primary/40" />
-            <p className="mt-4 max-w-md text-aado-muted">
+            <MapPin className="mt-4 h-12 w-12 text-primary/40" />
+            <p className="mt-4 max-w-md text-muted">
               [PLACEHOLDER: Interactive map — Dolo Bay District, Liban Zone, Somali Regional
               State, Ethiopia]
             </p>

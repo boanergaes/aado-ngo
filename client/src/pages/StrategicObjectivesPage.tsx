@@ -26,14 +26,14 @@ export function StrategicObjectivesPage() {
             {strategicObjectives.map((objective, index) => (
               <article key={objective.title} className="card">
                 <div className="flex items-start gap-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-aado-primary text-sm font-bold text-white">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
                     {index + 1}
                   </span>
                   <div>
-                    <h3 className="text-lg font-semibold text-aado-primary-dark">
+                    <h3 className="text-lg font-semibold text-primary-dark dark:text-foreground">
                       {objective.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-aado-muted">
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
                       {objective.description}
                     </p>
                   </div>

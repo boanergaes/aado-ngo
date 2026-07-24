@@ -79,16 +79,16 @@ export function GetInvolvedPage() {
           <div className="grid gap-8 md:grid-cols-2">
             {options.map(({ id, icon: Icon, title, description, cta, link, placeholder }) => (
               <article key={id} id={id} className="card scroll-mt-24">
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-aado-primary/10">
-                  <Icon className="h-7 w-7 text-aado-primary" />
+                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10">
+                  <Icon className="h-7 w-7 text-primary" />
                 </div>
-                <h3 className="text-xl font-bold text-aado-primary-dark">{title}</h3>
-                <p className="mt-3 leading-relaxed text-aado-muted">{description}</p>
+                <h3 className="text-xl font-bold text-primary-dark dark:text-foreground">{title}</h3>
+                <p className="mt-3 leading-relaxed text-muted">{description}</p>
                 {placeholder ? (
                   <div className="mt-6">
                     <div className="placeholder-block p-4 text-center">
                       <PlaceholderBadge label="DONATION FORM PLACEHOLDER" />
-                      <p className="mt-3 text-sm text-aado-muted">
+                      <p className="mt-3 text-sm text-muted">
                         [PLACEHOLDER: Online donation form / payment gateway integration]
                       </p>
                       <button type="button" className="btn-accent mt-4" disabled>
@@ -107,11 +107,11 @@ export function GetInvolvedPage() {
         </div>
       </section>
 
-      <section id="newsletter" className="section-padding bg-aado-surface scroll-mt-24">
+      <section id="newsletter" className="section-padding bg-surface scroll-mt-24">
         <div className="container-aado">
           <div className="mx-auto max-w-2xl text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-aado-primary/10">
-              <Mail className="h-7 w-7 text-aado-primary" />
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
+              <Mail className="h-7 w-7 text-primary" />
             </div>
             <SectionHeading
               title="Subscribe to Our Newsletter"
@@ -120,7 +120,7 @@ export function GetInvolvedPage() {
             />
 
             {subscribed ? (
-              <div className="rounded-lg bg-green-50 p-6 text-green-800">
+              <div className="rounded-lg bg-success-bg p-6 text-success-foreground">
                 <Heart className="mx-auto h-8 w-8" />
                 <p className="mt-3 font-semibold">Thank you for subscribing!</p>
                 <p className="mt-1 text-sm">
@@ -135,7 +135,7 @@ export function GetInvolvedPage() {
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   placeholder="Enter your email address"
-                  className="flex-1 rounded-lg border border-gray-200 px-4 py-3 text-sm focus:border-aado-primary focus:outline-none focus:ring-2 focus:ring-aado-primary/20"
+                  className="input-field flex-1"
                 />
                 <button type="submit" className="btn-primary">
                   Subscribe
@@ -146,11 +146,11 @@ export function GetInvolvedPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-aado-primary text-white">
+      <section className="section-padding bg-primary text-primary-foreground">
         <div className="container-aado text-center">
-          <Users className="mx-auto h-12 w-12 text-aado-accent" />
+          <Users className="mx-auto h-12 w-12 text-accent" />
           <h2 className="mt-4 text-2xl font-bold">Together We Can Make a Difference</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-white/90">
+          <p className="mx-auto mt-4 max-w-2xl text-primary-foreground/90">
             Whether you donate, volunteer, partner, or fund a project — your support helps
             AADO deliver humanitarian assistance and sustainable development to the
             communities that need it most.

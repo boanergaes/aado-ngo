@@ -1,4 +1,5 @@
 import { AlertTriangle } from 'lucide-react'
+import type { ReactNode } from 'react'
 
 interface PlaceholderBadgeProps {
   label?: string
@@ -18,7 +19,7 @@ export function PlaceholderBadge({
   if (inline) {
     return (
       <span
-        className={`inline-flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-amber-800 ${className}`}
+        className={`inline-flex items-center gap-1 rounded bg-warning-bg px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-warning-foreground ${className}`}
         title="This content is a placeholder and should be replaced"
       >
         <AlertTriangle className="h-3 w-3" aria-hidden="true" />
@@ -29,7 +30,7 @@ export function PlaceholderBadge({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-amber-800 ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full bg-warning-bg px-3 py-1 text-xs font-semibold uppercase tracking-wide text-warning-foreground ${className}`}
       title="This content is a placeholder and should be replaced"
     >
       <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
@@ -38,50 +39,25 @@ export function PlaceholderBadge({
   )
 }
 
-interface PlaceholderTextProps {
-  children: string
-  className?: string
-  as?: 'span' | 'p' | 'div'
-}
-
-export function PlaceholderText({
-  children,
-  className = '',
-  as: Tag = 'span',
-}: PlaceholderTextProps) {
-  const placeholder = isPlaceholder(children)
-
-  return (
-    <Tag
-      className={`${placeholder ? 'placeholder-block' : ''} ${className}`}
-    >
-      {placeholder && (
-        <span className="mb-2 block">
-          <PlaceholderBadge />
-        </span>
-      )}
-      {children}
-    </Tag>
-  )
-}
-
-interface PlaceholderWrapperProps {
-  isPlaceholder?: boolean
-  children: React.ReactNode
-  className?: string
-}
-
 export function PlaceholderWrapper({
-  isPlaceholder: placeholder = false,
   children,
+  label = 'PLACEHOLDER',
+  isPlaceholder = true,
   className = '',
-}: PlaceholderWrapperProps) {
-  if (!placeholder) return <>{children}</>
+}: {
+  children: ReactNode
+  label?: string
+  isPlaceholder?: boolean
+  className?: string
+}) {
+  if (!isPlaceholder) {
+    return <div className={className}>{children}</div>
+  }
 
   return (
     <div className={`placeholder-block ${className}`}>
-      <div className="mb-3">
-        <PlaceholderBadge />
+      <div className="absolute -top-3 left-4">
+        <PlaceholderBadge label={label} />
       </div>
       {children}
     </div>

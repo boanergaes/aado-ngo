@@ -1,7 +1,8 @@
 import { Link, NavLink } from 'react-router-dom'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { useState } from 'react'
-import { organization } from '@/data/organization'
+import { Logo } from '@/components/ui/Logo'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 
 const navItems = [
   { label: 'Home', to: '/' },
@@ -42,26 +43,17 @@ export function Header() {
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `block px-3 py-2 text-sm font-medium transition ${
-      isActive
-        ? 'text-aado-primary'
-        : 'text-gray-700 hover:text-aado-primary'
+      isActive ? 'text-nav-active' : 'text-header-muted hover:text-nav-hover'
     }`
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-100 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
+    <header className="sticky top-0 z-50 border-b border-header-border bg-header backdrop-blur supports-[backdrop-filter]:bg-header/80">
       <div className="container-aado">
-        <div className="flex h-16 items-center justify-between md:h-20">
-          <Link to="/" className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-aado-primary text-sm font-bold text-white">
-              AADO
-            </div>
-            <div className="hidden sm:block">
-              <p className="text-sm font-bold leading-tight text-aado-primary-dark">
-                {organization.shortName}
-              </p>
-              <p className="text-xs text-aado-muted">Access Aid & Development</p>
-            </div>
-          </Link>
+        <div
+          className="flex items-center justify-between"
+          style={{ height: 'var(--header-height)' }}
+        >
+          <Logo />
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
             {navItems.map((item) =>
@@ -74,14 +66,14 @@ export function Header() {
                 >
                   <button
                     type="button"
-                    className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 transition hover:text-aado-primary"
+                    className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-header-muted transition hover:text-nav-hover"
                     aria-expanded={openDropdown === item.label}
                   >
                     {item.label}
                     <ChevronDown className="h-4 w-4" />
                   </button>
                   {openDropdown === item.label && (
-                    <div className="absolute left-0 top-full min-w-[220px] rounded-lg border border-gray-100 bg-white py-2 shadow-lg">
+                    <div className="absolute left-0 top-full min-w-[220px] rounded-lg border border-dropdown-border bg-dropdown py-2 shadow-lg">
                       {item.children.map((child) => (
                         <NavLink
                           key={child.to}
@@ -89,8 +81,8 @@ export function Header() {
                           className={({ isActive }) =>
                             `block px-4 py-2 text-sm ${
                               isActive
-                                ? 'bg-aado-surface font-medium text-aado-primary'
-                                : 'text-gray-700 hover:bg-aado-surface hover:text-aado-primary'
+                                ? 'bg-surface font-medium text-nav-active'
+                                : 'text-header-muted hover:bg-surface hover:text-nav-hover'
                             }`
                           }
                         >
@@ -108,34 +100,38 @@ export function Header() {
             )}
           </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-2 lg:flex">
+            <ThemeToggle />
             <Link to="/get-involved#donate" className="btn-accent text-sm">
               Donate
             </Link>
           </div>
 
-          <button
-            type="button"
-            className="rounded-lg p-2 text-gray-700 lg:hidden"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          <div className="flex items-center gap-1 lg:hidden">
+            <ThemeToggle />
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
         </div>
       </div>
 
       {mobileOpen && (
         <nav
-          className="border-t border-gray-100 bg-white lg:hidden"
+          className="border-t border-header-border bg-header lg:hidden"
           aria-label="Mobile"
         >
           <div className="container-aado space-y-1 py-4">
             {navItems.map((item) =>
               item.children ? (
                 <div key={item.label} className="space-y-1">
-                  <p className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-aado-muted">
+                  <p className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-muted">
                     {item.label}
                   </p>
                   {item.children.map((child) => (

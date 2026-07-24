@@ -1,0 +1,142 @@
+/* AADO design tokens — derived from logo brand colors (blue = trust, green = growth) */
+
+:root {
+  /* Brand palette (logo) */
+  --aado-blue-950: #001651;
+  --aado-blue-900: #003060;
+  --aado-blue-800: #004070;
+  --aado-blue-700: #0060a0;
+  --aado-blue-600: #0070b0;
+  --aado-green-800: #3d7025;
+  --aado-green-700: #509030;
+  --aado-green-600: #60a030;
+  --aado-green-500: #70a030;
+
+  /* Semantic colors — light mode */
+  --color-background: #ffffff;
+  --color-foreground: #0c1220;
+  --color-surface: #f4f7fa;
+  --color-surface-elevated: #ffffff;
+  --color-muted: #5f6b66;
+  --color-muted-foreground: #64748b;
+  --color-border: #e2e8f0;
+  --color-border-subtle: #f1f5f9;
+  --color-primary: var(--aado-blue-900);
+  --color-primary-dark: var(--aado-blue-950);
+  --color-primary-light: var(--aado-blue-700);
+  --color-primary-foreground: #ffffff;
+  --color-accent: var(--aado-green-700);
+  --color-accent-dark: var(--aado-green-800);
+  --color-accent-light: var(--aado-green-600);
+  --color-accent-foreground: #ffffff;
+  --color-header: rgba(255, 255, 255, 0.95);
+  --color-header-border: var(--color-border-subtle);
+  --color-header-foreground: var(--color-foreground);
+  --color-header-muted: var(--color-muted);
+  --color-footer: var(--aado-blue-950);
+  --color-footer-foreground: #ffffff;
+  --color-footer-muted: rgba(255, 255, 255, 0.75);
+  --color-footer-subtle: rgba(255, 255, 255, 0.55);
+  --color-card: var(--color-surface-elevated);
+  --color-card-border: var(--color-border-subtle);
+  --color-card-foreground: var(--color-foreground);
+  --color-input-border: var(--color-border);
+  --color-ring: var(--aado-blue-700);
+  --color-ring-offset: var(--color-background);
+  --color-overlay: rgba(0, 22, 81, 0.64);
+  --color-overlay-light: rgba(0, 22, 81, 0.38);
+  --color-hero-foreground: #ffffff;
+  --color-hero-muted: rgba(255, 255, 255, 0.88);
+  --color-hero-accent: var(--aado-green-500);
+  --color-warning-bg: #fef3c7;
+  --color-warning-border: #f59e0b;
+  --color-warning-foreground: #92400e;
+  --color-warning-subtle: #fde68a;
+  --color-placeholder-bg: rgba(254, 243, 199, 0.6);
+  --color-success-bg: #f0fdf4;
+  --color-success-foreground: #166534;
+  --color-success-icon: #16a34a;
+  --color-success-muted: #15803d;
+  --color-nav-active: var(--aado-blue-900);
+  --color-nav-hover: var(--aado-blue-900);
+  --color-dropdown: var(--color-surface-elevated);
+  --color-dropdown-border: var(--color-border-subtle);
+  --color-focus: var(--aado-blue-700);
+
+  /* Typography */
+  --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+
+  /* Spacing & layout */
+  --container-max: 80rem;
+  --section-padding-y: 4rem;
+  --section-padding-y-md: 5rem;
+  --header-height: 5.5rem;
+  --header-height-md: 6rem;
+
+  /* Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 500ms;
+  --duration-hero: 700ms;
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  /* Hero */
+  --hero-height: calc(100svh - var(--header-height));
+  --hero-height-md: calc(100svh - var(--header-height-md));
+  --hero-interval: 5000ms;
+}
+
+.dark {
+  --color-background: #0a0f18;
+  --color-foreground: #e8edf4;
+  --color-surface: #111827;
+  --color-surface-elevated: #1a2332;
+  --color-muted: #94a3b8;
+  --color-muted-foreground: #94a3b8;
+  --color-border: #2d3748;
+  --color-border-subtle: #1e293b;
+  --color-primary: var(--aado-blue-600);
+  --color-primary-dark: var(--aado-blue-900);
+  --color-primary-light: #3b8fd4;
+  --color-primary-foreground: #ffffff;
+  --color-accent: var(--aado-green-600);
+  --color-accent-dark: var(--aado-green-700);
+  --color-accent-light: var(--aado-green-500);
+  --color-header: rgba(10, 15, 24, 0.95);
+  --color-header-border: var(--color-border);
+  --color-header-foreground: var(--color-foreground);
+  --color-header-muted: var(--color-muted);
+  --color-footer: #060a10;
+  --color-card: var(--color-surface-elevated);
+  --color-card-border: var(--color-border);
+  --color-input-border: var(--color-border);
+  --color-ring-offset: var(--color-background);
+  --color-overlay: rgba(0, 8, 30, 0.74);
+  --color-overlay-light: rgba(0, 8, 30, 0.48);
+  --color-warning-bg: #422006;
+  --color-warning-border: #d97706;
+  --color-warning-foreground: #fde68a;
+  --color-warning-subtle: #78350f;
+  --color-placeholder-bg: rgba(66, 32, 6, 0.4);
+  --color-success-bg: #052e16;
+  --color-success-foreground: #bbf7d0;
+  --color-success-icon: #4ade80;
+  --color-success-muted: #86efac;
+  --color-nav-active: var(--aado-blue-600);
+  --color-dropdown: var(--color-surface-elevated);
+  --color-dropdown-border: var(--color-border);
+}
