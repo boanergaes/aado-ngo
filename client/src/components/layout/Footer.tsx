@@ -13,11 +13,11 @@ export function Footer() {
       <div className="container-aado section-padding">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <Logo variant="footer" />
-            <p className="mt-4 text-sm leading-relaxed text-footer-muted">
+            <Logo variant="footer" showText={false} />
+            {/* <p className="mt-4 text-sm leading-relaxed text-footer-muted">
               {organization.name} — improving lives through humanitarian action
               and sustainable development in Ethiopia and the Horn of Africa.
-            </p>
+            </p> */}
             <p className="mt-3 text-xs text-footer-subtle">
               Registered {organization.registrationDate} · Cert. No.{' '}
               {organization.certificateNo}

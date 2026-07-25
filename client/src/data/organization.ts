@@ -1,5 +1,5 @@
 export const organization = {
-  name: 'Access Aid and Development Organization',
+  name: 'Access Aid & Development Organization',
   shortName: 'AADO',
   tagline: 'Improving Lives Through Humanitarian Action and Sustainable Development',
   registrationDate: '10 February 2026',

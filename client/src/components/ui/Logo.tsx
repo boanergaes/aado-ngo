@@ -12,11 +12,11 @@ export function Logo({ variant = 'header', showText = true }: LogoProps) {
   return (
     <Link to="/" className="flex items-center gap-3">
       <img
-        src="/AADO-logo.png"
+        src= {isFooter ? "/AADO-logo.png" : "/AADO-header-logo.png"}
         alt={`${organization.shortName} logo`}
         className={
           isFooter
-            ? 'h-12 w-12 rounded-lg bg-surface-elevated/10 object-contain p-1'
+            ? 'h-54 w-54 rounded-lg bg-surface-elevated/10 object-contain p-1'
             : 'shrink-0 rounded-lg object-cover object-top'
         }
         style={
@@ -31,14 +31,14 @@ export function Logo({ variant = 'header', showText = true }: LogoProps) {
       {showText && (
         <div className="hidden sm:block">
           <p
-            className={`font-heading text-sm font-bold leading-tight ${
+            className={`font-heading text-2xl font-[700] leading-tight ${
               isFooter ? 'text-footer-foreground' : 'text-primary-dark dark:text-foreground'
             }`}
           >
             {organization.shortName}
           </p>
           <p
-            className={`text-xs ${isFooter ? 'text-footer-muted' : 'text-muted'}`}
+            className={`text-s ${isFooter ? 'text-footer-muted' : 'text-muted'}`}
           >
             Access Aid & Development
           </p>
